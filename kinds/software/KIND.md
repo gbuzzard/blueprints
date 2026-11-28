@@ -36,6 +36,13 @@ Hardware Mapping for a program that runs on any computer.
 | Testing and Verification | How do we know it is right?  The reference results the code must match, the tests, and what each test guards against. |
 | Documentation | How does a new user learn it?  The pages, the examples, and where each public name is described. |
 | Release and Maintenance | How does it reach users and stay current?  Packaging, the release steps, and any data that must be updated. |
+| Implementation | In what order is it built?  The steps of the work, which steps need which, and for each step what changes, which results change, and its tests and documentation. |
+
+**Implementation.**  Each step is one unit of review, such as one pull
+request, and the software works after each step.  A step that changes
+existing code says which results change and by how much, or says that
+none change beyond rounding.  The page is written last, because its
+steps build what the other blueprints describe.
 
 The person may also name a component of their own.  Give it one question
 it answers, in the same form.
@@ -106,7 +113,8 @@ Write no code until every blueprint the project needs is settled.  Then:
 
 1. Put `templates/CLAUDE.md` in the root of the project, as `BASE.md`
    Step 5 says.
-2. Write the code from the blueprints.
+2. Write the code from the blueprints, in the steps of the
+   Implementation blueprint when the set has one.
 3. Check it number for number against the baselines before changing any
    detail of the algorithm.
 4. At the first working version, stop and walk through the names one at
